@@ -1,3 +1,4 @@
+from functools import cmp_to_key
 from itertools import cycle
 
 
@@ -32,12 +33,18 @@ def solve1(input):
 
 
 
+
 def solve2(input):
+    waypoints  =['o', 'y', 'g', 'b', 'v', 'r']
+    counts = {wp: 0 for wp in waypoints}
+    for wp in counts.keys():
+        counts[wp] = input.count(wp)
 
+    new_program = []
+    for wp in reversed(waypoints):
+        new_program.extend([wp] * counts[wp])
 
-    return 
-
-
+    return solve1(new_program)
 
 
 if __name__ == "__main__":

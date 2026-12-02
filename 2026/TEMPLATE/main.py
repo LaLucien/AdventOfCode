@@ -1,5 +1,3 @@
-import numpy as np
-
 DAY = -1
 FILE = "test.txt"
 

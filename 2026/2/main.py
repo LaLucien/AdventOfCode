@@ -1,48 +1,37 @@
-from functools import cmp_to_key
 from itertools import cycle
-
 
 DAY = 2
 FILE = "test.txt"
 FILE = "input.txt"
 
-def getInput() :
 
-    
+def getInput():
+
     with open(f"2026/{DAY}/{FILE}", "r") as file:
         return file.read()
 
 
 def solve1(input):
-    position = 0
     distance = 0
-    waypoints = cycle(['r', 'o', 'y', 'g', 'b', 'v'])
-    
-    _ = next(waypoints)
+    waypoints = cycle(["o", "y", "g", "b", "v", "r"])
+
     for next_wp in input:
-        
         distance += 1
-        for wp in waypoints:     
+        for wp in waypoints:
             if next_wp == wp:
                 break
             distance += 1
-       
-        
 
     return distance
 
 
-
-
 def solve2(input):
-    waypoints  =['o', 'y', 'g', 'b', 'v', 'r']
-    counts = {wp: 0 for wp in waypoints}
-    for wp in counts.keys():
-        counts[wp] = input.count(wp)
+    waypoints_order = ["o", "y", "g", "b", "v", "r"]
+    wp_counts = {wp: input.count(wp) for wp in waypoints_order}
 
     new_program = []
-    for wp in reversed(waypoints):
-        new_program.extend([wp] * counts[wp])
+    for wp in reversed(waypoints_order):
+        new_program.extend([wp] * wp_counts[wp])
 
     return solve1(new_program)
 

@@ -1,6 +1,6 @@
 DAY = 3
 FILE = "test.txt"
-FILE = "input.txt"
+# FILE = "input.txt"
 
 
 def getInput():
@@ -28,7 +28,15 @@ def solve1(input):
 
 def solve2(input):
 
-    return
+    side = len(input)
+    squares = 0
+    for i in range(side):
+        for j in range(side):
+            for k in range(1, min(side - i, side - j)):
+                for l in range(side - k -max(i, j)):
+                    if input[i][j] == "#" and input[i+k-l][j+l] == "#" and input[i-l][j+k+l] == "#" and input[i+k-l][j+k+l] == "#":
+                        squares += 1
+    return squares
 
 
 if __name__ == "__main__":
